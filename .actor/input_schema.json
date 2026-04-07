@@ -1,0 +1,55 @@
+{
+    "title": "AI Review Analyzer - Input",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "businessUrls": {
+            "title": "Google Maps Business URLs",
+            "type": "array",
+            "description": "Google Maps URLs for businesses to analyze. Example: 'https://www.google.com/maps/place/...' or just business names like 'Blue Bottle Coffee San Francisco'.",
+            "editor": "stringList",
+            "prefill": ["https://www.google.com/maps/place/Blue+Bottle+Coffee/@37.7858,-122.4065,17z"],
+            "placeholderValue": "https://www.google.com/maps/place/..."
+        },
+        "maxReviewsPerBusiness": {
+            "title": "Max Reviews Per Business",
+            "type": "integer",
+            "description": "Maximum number of reviews to scrape and analyze per business.",
+            "default": 50,
+            "minimum": 5,
+            "maximum": 500
+        },
+        "openaiApiKey": {
+            "title": "OpenAI API Key",
+            "type": "string",
+            "description": "Your OpenAI API key for AI-powered analysis. Get one at https://platform.openai.com/api-keys. If not provided, the Actor will use rule-based sentiment analysis instead.",
+            "editor": "textfield",
+            "isSecret": true,
+            "sectionCaption": "AI Configuration",
+            "sectionDescription": "Configure AI-powered analysis. Works without an API key using rule-based analysis."
+        },
+        "aiModel": {
+            "title": "AI Model",
+            "type": "string",
+            "description": "OpenAI model to use. gpt-4o-mini is cheapest and works great for review analysis.",
+            "default": "gpt-4o-mini",
+            "enum": ["gpt-4o-mini", "gpt-4o", "gpt-4-turbo"],
+            "editor": "select"
+        },
+        "includeReviewDetails": {
+            "title": "Include Individual Reviews",
+            "type": "boolean",
+            "description": "Include each individual review with its sentiment in the output. Disable for summary-only output.",
+            "default": true,
+            "sectionCaption": "Output Options"
+        },
+        "proxyConfiguration": {
+            "title": "Proxy Configuration",
+            "type": "object",
+            "description": "Proxy for scraping Google Maps reviews.",
+            "editor": "proxy",
+            "sectionCaption": "Advanced"
+        }
+    },
+    "required": ["businessUrls"]
+}

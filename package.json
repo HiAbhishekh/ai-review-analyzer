@@ -1,0 +1,19 @@
+{
+    "name": "ai-review-analyzer",
+    "version": "1.0.0",
+    "description": "AI Review Analyzer - scrape Google Maps reviews and analyze with AI for sentiment, themes, trends, and recommendations",
+    "main": "src/main.js",
+    "type": "module",
+    "scripts": {
+        "start": "node src/main.js",
+        "test": "echo \"No tests yet\""
+    },
+    "author": "Abhishek Wasekar",
+    "license": "ISC",
+    "dependencies": {
+        "apify": "^3.2.6",
+        "crawlee": "^3.12.2",
+        "openai": "^4.77.0",
+        "playwright": "*"
+    }
+}

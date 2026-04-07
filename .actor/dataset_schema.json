@@ -1,0 +1,28 @@
+{
+    "actorSpecification": 1,
+    "title": "AI Review Analyzer Dataset",
+    "fields": {
+        "businessName": { "type": "string", "title": "Business Name" },
+        "overallRating": { "type": "number", "title": "Overall Rating" },
+        "totalReviewsAnalyzed": { "type": "integer", "title": "Reviews Analyzed" },
+        "sentimentBreakdown": { "type": "object", "title": "Sentiment Breakdown" },
+        "topPositiveThemes": { "type": "array", "title": "Top Positive Themes" },
+        "topNegativeThemes": { "type": "array", "title": "Top Negative Themes" },
+        "recommendations": { "type": "array", "title": "Actionable Recommendations" },
+        "responseRate": { "type": "number", "title": "Owner Response Rate (%)" },
+        "sentimentTrend": { "type": "string", "title": "Sentiment Trend" },
+        "competitiveInsights": { "type": "string", "title": "Competitive Insights" }
+    },
+    "views": {
+        "overview": {
+            "title": "Business Analysis Overview",
+            "transformation": { "fields": ["businessName", "overallRating", "totalReviewsAnalyzed", "sentimentBreakdown", "sentimentTrend", "responseRate"] },
+            "display": { "component": "table" }
+        },
+        "insights": {
+            "title": "Themes & Recommendations",
+            "transformation": { "fields": ["businessName", "topPositiveThemes", "topNegativeThemes", "recommendations"] },
+            "display": { "component": "table" }
+        }
+    }
+}

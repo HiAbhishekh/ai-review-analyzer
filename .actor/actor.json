@@ -1,0 +1,21 @@
+{
+    "actorSpecification": 1,
+    "name": "ai-review-analyzer",
+    "title": "AI Review Analyzer - Reputation Intelligence",
+    "description": "Scrape Google Maps reviews for any business, then use AI to analyze sentiment, extract key themes, detect trends, and generate actionable recommendations. Perfect for reputation monitoring, competitive analysis, and business due diligence.",
+    "version": "0.0",
+    "meta": {
+        "templateId": "node-crawlee"
+    },
+    "input": "input_schema.json",
+    "output": "output_schema.json",
+    "dockerfile": "./Dockerfile",
+    "storages": {
+        "dataset": "dataset_schema.json"
+    },
+    "categories": [
+        "BUSINESS",
+        "MARKETING",
+        "LEAD_GENERATION"
+    ]
+}

@@ -1,0 +1,19 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "AI Review Analyzer Output",
+    "description": "AI-analyzed business reviews with sentiment, themes, trends, and actionable recommendations.",
+    "properties": {
+        "analyses": {
+            "type": "string",
+            "title": "Business Review Analyses",
+            "description": "Complete review analysis for each business with sentiment, themes, and recommendations.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        },
+        "summary": {
+            "type": "string",
+            "title": "Run Summary",
+            "description": "Overview: businesses analyzed, total reviews processed, key findings.",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+        }
+    }
+}
